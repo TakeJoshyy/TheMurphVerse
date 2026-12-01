@@ -1,0 +1,100 @@
+[
+  {
+    "card": {
+      "Title": "Murphleague Championship 2026",
+      "DateStart": "2026-12-03",
+      "DateEnd": "2026-12-20",
+      "GameMode": "Murphmon",
+      "Intro": "Welcome to the championship"
+    },
+    "leaderboard": [
+      {
+        "name": "CaptDanieldore",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/CaptDanieldore",
+        "charity": "American Civil Liberties Union"
+      },
+      {
+        "name": "Roflmaogamers",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/Roflmaogamers1",
+        "charity": "American Epilepsy Society"
+      },
+      {
+        "name": "BennyTots",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/BennyTots",
+        "charity": "Habitat for Humanity"
+      },
+      {
+        "name": "ZogaOak",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/ZogaOak",
+        "charity": "Animal Legal Defense Fund"
+      },
+
+      {
+        "name": "Reilnur",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/Reilnur",
+        "charity": "National Multiple Sclerosis Society"
+      },
+      {
+        "name": "ThePorofessor",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/ThePorofessor",
+        "charity": "Action Against Hunger"
+      },
+      {
+        "name": "BatCam22",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/BatCam22",
+        "charity": "Breakthrough T1D"
+      },
+      {
+        "name": "iAmSlammer",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/iAmSlammer",
+        "charity": "Active Minds"
+      },
+      {
+        "name": "Bemidgegaming",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/Bemidgegaming",
+        "charity": "Nepali Childrens Education Project"
+      },
+      {
+        "name": "Ceedsy",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/Ceedsy",
+        "charity": "Seattle Children's"
+      },
+      {
+        "name": "JeraMazin",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/JeraMazin",
+        "charity": "soQuiet"
+      },
+      {
+        "name": "CamMan52",
+        "score": 0,
+        "seed": 0,
+        "twitch": "https://www.twitch.tv/CamMan52",
+        "charity": "Alzheimer's Association"
+      }
+    ],
+    "link": "https://raw.githubusercontent.com/BigMurph619/Murphleague-2026-Championship/refs/heads/main/README.md",
+    "Game": "FRLG"
+  }
+]
