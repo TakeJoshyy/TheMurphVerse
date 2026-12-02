@@ -1,0 +1,89 @@
+{
+  "event": {
+    "title": "Murphleague 2026 Championship",
+    "subtitle": "Roguemon Split A2 and Firered Murphmon Doubles",
+    "host": "BigMurph619",
+    "hostUrl": "https://www.twitch.tv/bigmurph619",
+    "pledgeUrl": "https://discord.gg/cqjd4ksZ",
+    "start": "2026-12-03T23:59:00-05:00",
+    "end": "2026-12-20T23:59:00-05:00",
+    "dateText": "December 3rd 11:59 PM ET to December 20th 11:59 PM ET"
+  },
+
+  "_howToUpdate": "Each player's scores are lists of numbers, one per completed seed, in the order played. Seed number = position in the list. Best score per type counts for Roguemon, top 3 scores count for Murphmon. 'wins' is only used as the first tiebreaker. Set type / tune-up names to null until drafted.",
+
+  "players": [
+    { "seed": 1,  "name": "ZogaOak",        "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 2,  "name": "Reilnur",        "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 3,  "name": "ThePorofessor",  "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 4,  "name": "BatCam22",       "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 5,  "name": "BennyTots",      "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 6,  "name": "CaptDanieldore", "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 7,  "name": "iAmSlammer",     "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 8,  "name": "Roflmaogamers1", "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 9,  "name": "Ceedsy",         "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 10, "name": "Bemidgegaming",  "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 11, "name": "JeraMazin",      "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } },
+    { "seed": 12, "name": "CamMan52",       "wins": 0, "roguemon": [ {"type": null, "scores": []}, {"type": null, "scores": []}, {"type": null, "scores": []} ], "murphmon": { "tuneups": [null, null, null], "scores": [] } }
+  ],
+
+  "types": ["Normal","Fire","Water","Electric","Grass","Ice","Fighting","Poison","Ground","Flying","Psychic","Bug","Rock","Ghost","Dragon","Dark","Steel","Fairy"],
+  "typeLimit": 2,
+  "tuneupLimit": 3,
+
+  "tuneups": [
+    { "name": "BST Booster", "desc": "Allows the use of 600 BST Pokemon including legends." },
+    { "name": "Powerlifter", "desc": "Legal Pure/Huge Power/Macho Brace pre-safari." },
+    { "name": "Battle Pro", "desc": "Type boosting held items allowed." },
+    { "name": "Mulligan Tokens", "desc": "Retry Battle once upon fainting. May not be used twice on the same run. Must keep visual counter on stream. (3 times)" },
+    { "name": "Clone", "desc": "May use 2 of the same Pokemon allowed pre-safari and post-safari. Allows up to 2 of each unique pivot early game. Still limited to 5 total pivots. Safari pivoting unchanged." },
+    { "name": "Going rogue", "desc": "May heal outside of battle once per seed (HP, Status, or PP) and caves are no longer dungeons." },
+    { "name": "Migration 1", "desc": "May re-randomize once prior to the first trainer fight (after lab). Costs 1 seed." },
+    { "name": "Migration 2", "desc": "May re-randomize during the safari pivot process. Costs 1 seed." },
+    { "name": "Hunter", "desc": "May kill 2 wilds with each pivot (early game only)." },
+    { "name": "Gatherer", "desc": "Allows pickup, 3 shop items pre-brock, and 10 vitamins from Celadon." },
+    { "name": "Martyr", "desc": "If one of your Pokemon faints, you may continue to run your surviving Pokemon alone until Safari (It must learn cut if needed to progress through the game). Carry ONLY your surviving Pokemon until safari." },
+    { "name": "Rental", "desc": "If a Pokemon faints, you may replace it with select Rental options. Only allowed Post-Brock. Pivot areas: Route 3, Mt. Moon, Route 4, Diglett Cave, Rock Tunnel, Route 8, Pokemon Tower. Rental fainting does end run. You may exchange your rental once the area is available." }
+  ],
+
+  "scoring": {
+    "roguemon": [
+      { "pts": 5,  "items": ["Lab", "Forest", "Rival 2", "Brock", "Route 3"] },
+      { "pts": 10, "items": ["Mt. Moon", "Mt. Moon Full Clear", "Rival 3", "Route 24/25", "Misty"] },
+      { "pts": 15, "items": ["Route 6/11", "Rival 4", "Lt. Surge", "Route 9/10 North", "Rock Tunnel/Route 10 South"] },
+      { "pts": 20, "items": ["Rival 5", "Route 8", "Erika", "Game Corner", "Pokemon Tower"] },
+      { "pts": 25, "items": ["Cycling Road/18/19", "Koga", "Safari (effectively 2 points for Koga)", "Silph Co", "Silph Co Full Clear"] },
+      { "pts": 30, "items": ["Sabrina", "Route 21/Mansion", "Blaine", "Giovanni", "Rival 7"] },
+      { "pts": 35, "items": ["Victory Road Full Clear", "Lorelei", "Bruno", "Agatha (2)"] },
+      { "pts": 40, "items": ["Lance (2)", "Champ (3)"] }
+    ],
+    "murphmon": [
+      { "pts": 5,  "items": ["Lab", "Rival #2", "Brock (3)"] },
+      { "pts": 10, "items": ["Mt. Moon Entry", "Mt. Moon Exit", "Bridge Rival", "Rescue Bill", "Misty"] },
+      { "pts": 20, "items": ["SS Anne Rival", "SS Anne Full Clear (2)", "Lt. Surge", "Exit Rock Tunnel (2)", "Defeat Gio in Hideout (2)", "Tower Rival", "Rescue Fuji"] },
+      { "pts": 25, "items": ["Erika (2)", "Level up pivot 2 levels", "Cycling Road Full Clear *", "Koga Attempt"] },
+      { "pts": 30, "items": ["Koga Defeat (2)", "Dojo", "Silph Rival", "Silph Gio"] },
+      { "pts": 35, "items": ["Silph Full Clear", "Sabrina", "Blaine", "Complete Sevii quest", "Gio"] },
+      { "pts": 40, "items": ["Pre-VR Rival", "Lorelei", "Bruno", "Agatha (2)"] },
+      { "pts": 45, "items": ["Lance (2)", "Champ (3)"] }
+    ]
+  },
+
+  "rules": [
+    "Final score is cumulative: best score from each of the 3 drafted Roguemon types, plus the top 3 Murphmon scores.",
+    "The Roguemon part is 75 seeds (25 for each of your 3 types). The Murphmon part is 75 seeds.",
+    "Roguemon runs must be completed BEFORE attempting your first Murphmon seed. You do not have to complete all 75 Roguemon seeds, but you may not return once you begin Murphmon seeds.",
+    "There are no bonus points during playoffs.",
+    "Tiebreakers, in order: most wins, furthest Murphmon run, lowest BST win (if same format), lowest BST Safari, coinflip.",
+    "Drafts are linear (not snake) and follow the regular season standings, so a higher placement has a pure advantage. After the 12th competitor drafts, the #1 seed starts the next round.",
+    "Roguemon draft: each type can be drafted twice, and every competitor needs 3 unique types.",
+    "Murphmon draft: each tune-up can be drafted three times, and a competitor may not draft the same tune-up twice."
+  ],
+
+  "awards": [
+    { "place": "1st", "text": "Murphleague 2026 Champion title, an engraved trophy, 2 custom emotes from kipoterp, and $150 towards a charity of choice." },
+    { "place": "2nd", "text": "$25 towards their charity." },
+    { "place": "3rd", "text": "$25 towards their charity." }
+  ],
+  "awardsNote": "Additional awards may be provided from the Pledge Page."
+}

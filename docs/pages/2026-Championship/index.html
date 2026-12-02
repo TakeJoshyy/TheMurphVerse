@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murphleague 2026 Championship</title>
+<style>
+:root{--bg:#212d3c;--panel:#2a3a4e;--panel2:#314559;--line:#41566d;--text:#eaf0f6;--muted:#9db0c4;--gold:#f2c14e;--silver:#c5d0dc;--bronze:#d99a6c;--blue:#6cb6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:10px 16px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:var(--panel);color:var(--text)}
+header{max-width:1100px;margin:0 auto;padding:48px 20px 16px}
+h1{font:700 clamp(2rem,6vw,3.6rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 4px}
+.dates{color:var(--gold);font-weight:700;margin:12px 0 0}
+main{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+section{margin-top:44px}
+h2{font:700 1.7rem Georgia,serif;margin:0 0 14px}
+h3{margin:22px 0 8px;font-size:1.05rem}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.9rem;background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.total{font-weight:700;font-size:1.1rem}
+.rank{width:48px;font-weight:700}
+.r1 .rank,.r1 .total{color:var(--gold)}.r2 .rank,.r2 .total{color:var(--silver)}.r3 .rank,.r3 .total{color:var(--bronze)}
+.sm{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.tbd{color:var(--muted);font-style:italic}
+button.row{all:unset;cursor:pointer;color:var(--text);font-weight:700}
+button.row:hover{text-decoration:underline}
+.detail td{background:var(--bg);color:var(--muted)}
+.detail b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.9rem}
+.chip.full{opacity:.45;text-decoration:line-through}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card b{display:block;margin-bottom:4px}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.cnt{float:right;color:var(--gold);font-size:.85rem}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tier{display:flex;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tier:last-child{border:0}
+.pts{flex:0 0 48px;font-weight:700;color:var(--gold);font-size:1.15rem}
+.tier span{color:var(--muted)}
+ul.rules{padding-left:20px;max-width:75ch}
+ul.rules li{margin-bottom:8px}
+.award{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.award b{flex:0 0 44px;color:var(--gold)}
+.err{background:#4a2630;border:1px solid #8c3b4d;padding:12px 16px;border-radius:8px}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#leaderboard">Leaderboard</a><a href="#drafts">Drafts</a><a href="#tuneups">Tune-ups</a><a href="#scoring">Scoring</a><a href="#rules">Rules</a><a href="#prizes">Prizes</a>
+</nav>
+<header>
+  <h1 id="title">Murphleague 2026 Championship</h1>
+  <p class="sub" id="subtitle"></p>
+  <p class="sub" id="host"></p>
+  <p class="dates" id="dates"></p>
+</header>
+<main id="app"><p class="sub">Loading tournament data…</p></main>
+<footer>Murphleague 2026 Championship</footer>
+
+<script>
+const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const add = (p, ...k) => { k.forEach(x => x && p.append(x)); return p; };
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+function calc(p) {
+  const rog = p.roguemon.map(r => Math.max(0, ...r.scores));
+  const mm = [...p.murphmon.scores].sort((a, b) => b - a).slice(0, 3);
+  while (mm.length < 3) mm.push(0);
+  return { rog, mm, rogTotal: sum(rog), mmTotal: sum(mm), total: sum(rog) + sum(mm) };
+}
+
+function section(id, title) {
+  const s = $('section'); s.id = id; s.append($('h2', '', title)); return s;
+}
+function wrap(table) { const w = $('div', 'wrap'); w.append(table); return w; }
+function tbl(heads, numCols = []) {
+  const t = $('table'), tr = $('tr');
+  heads.forEach((h, i) => { const th = $('th', numCols.includes(i) ? 'num' : '', h); tr.append(th); });
+  t.append(add($('thead'), tr)); t.append($('tbody')); return t;
+}
+const label = (v, empty = 'TBD') => v ? $('span', '', v) : $('span', 'tbd', empty);
+
+function leaderboard(d) {
+  const s = section('leaderboard', 'Leaderboard');
+  const rows = d.players.map(p => ({ p, c: calc(p) }))
+    .sort((a, b) => b.c.total - a.c.total || b.p.wins - a.p.wins || a.p.seed - b.p.seed);
+  const t = tbl(['#', 'Player', 'Roguemon (best of each type)', 'Roguemon', 'Murphmon (top 3)', 'Murphmon', 'Total'], [3, 5, 6]);
+  rows.forEach(({ p, c }, i) => {
+    const tr = $('tr', 'r' + (i + 1));
+    const det = $('tr', 'detail'); det.hidden = true;
+    const btn = $('button', 'row', p.name); btn.setAttribute('aria-expanded', 'false');
+    btn.onclick = () => { det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); };
+    const nameTd = add($('td'), btn, $('span', 'sm', 'Seed ' + p.seed));
+    const rogTd = $('td');
+    p.roguemon.forEach((r, k) => add(rogTd, add($('span', 'sm'), (r.type || 'Type ' + (k + 1)) + ': ' + c.rog[k])));
+    const mmTd = $('td', '', c.mm.join(' + '));
+    add(tr, $('td', 'rank', i + 1), nameTd, rogTd, $('td', 'num', c.rogTotal), mmTd, $('td', 'num', c.mmTotal), $('td', 'num total', c.total));
+    const dt = $('td'); dt.colSpan = 7;
+    p.roguemon.forEach((r, k) => {
+      const b = $('div'); add(b, $('b', '', (r.type || 'Type ' + (k + 1)) + ' seeds: '), document.createTextNode(r.scores.length ? r.scores.join(', ') : 'none yet')); dt.append(b);
+    });
+    const m = $('div'); add(m, $('b', '', 'Murphmon seeds: '), document.createTextNode(p.murphmon.scores.length ? p.murphmon.scores.join(', ') : 'none yet')); dt.append(m);
+    det.append(dt);
+    t.tBodies[0].append(tr, det);
+  });
+  s.append(wrap(t), $('p', 'sub', 'Select a player to see every seed. Ties go to most wins, then regular season seed.'));
+  return s;
+}
+
+function drafts(d) {
+  const s = section('drafts', 'Drafts');
+  s.append($('p', 'sub', 'Linear draft in regular season order. Names appear here as picks are added to data.json.'));
+  const tcount = {}, ucount = {};
+  d.players.forEach(p => { p.roguemon.forEach(r => r.type && (tcount[r.type] = (tcount[r.type] || 0) + 1)); p.murphmon.tuneups.forEach(u => u && (ucount[u] = (ucount[u] || 0) + 1)); });
+
+  s.append($('h3', '', 'Roguemon Split types'));
+  const tc = $('div', 'chips');
+  d.types.forEach(t => { const n = tcount[t] || 0; tc.append($('span', 'chip' + (n >= d.typeLimit ? ' full' : ''), `${t} ${n}/${d.typeLimit}`)); });
+  s.append(tc, $('h3', '', 'Type picks'));
+  const t1 = tbl(['Seed', 'Competitor', 'Type 1', 'Type 2', 'Type 3']);
+  d.players.forEach(p => { const tr = $('tr'); add(tr, $('td', '', p.seed), $('td', '', p.name)); p.roguemon.forEach(r => add(tr, add($('td'), label(r.type)))); t1.tBodies[0].append(tr); });
+  s.append(wrap(t1), $('h3', '', 'Murphmon tune-up picks'));
+  const t2 = tbl(['Seed', 'Competitor', 'Tune-up 1', 'Tune-up 2', 'Tune-up 3']);
+  d.players.forEach(p => { const tr = $('tr'); add(tr, $('td', '', p.seed), $('td', '', p.name)); p.murphmon.tuneups.forEach(u => add(tr, add($('td'), label(u)))); t2.tBodies[0].append(tr); });
+  s.append(wrap(t2));
+  s._ucount = ucount;
+  return s;
+}
+
+function tuneups(d, ucount) {
+  const s = section('tuneups', 'Tune-ups');
+  s.append($('p', 'sub', `Each tune-up can be drafted ${d.tuneupLimit} times. Nobody can draft the same one twice.`));
+  const g = $('div', 'grid');
+  d.tuneups.forEach(u => {
+    const n = ucount[u.name] || 0, c = $('div', 'card');
+    add(c, $('span', 'cnt', `${n}/${d.tuneupLimit} drafted`), $('b', '', u.name), $('p', '', u.desc)); g.append(c);
+  });
+  s.append(g); return s;
+}
+
+function scoring(d) {
+  const s = section('scoring', 'Scoring');
+  s.append($('p', 'sub', 'Each seed scores the points shown for the furthest group of checkpoints reached. Numbers in brackets are as listed in the official rules.'));
+  const two = $('div', 'two');
+  [['Roguemon Split', d.scoring.roguemon], ['Firered Duo-Murphmon', d.scoring.murphmon]].forEach(([name, tiers]) => {
+    const box = $('div'); box.append($('h3', '', name));
+    const w = $('div', 'wrap');
+    tiers.forEach(t => add(w, add($('div', 'tier'), $('div', 'pts', t.pts), $('span', '', t.items.join(', ')))));
+    box.append(w); two.append(box);
+  });
+  s.append(two); return s;
+}
+
+function rules(d) {
+  const s = section('rules', 'Rules');
+  const ul = $('ul', 'rules'); d.rules.forEach(r => ul.append($('li', '', r)));
+  s.append(ul); return s;
+}
+
+function prizes(d) {
+  const s = section('prizes', 'Prizes');
+  const w = $('div');
+  d.awards.forEach(a => add(w, add($('div', 'award'), $('b', '', a.place), $('span', '', a.text))));
+  s.append(w);
+  const p = $('p', 'sub', d.awardsNote + ' ');
+  const a = $('a', '', 'Pledge Page'); a.href = d.event.pledgeUrl; a.target = '_blank'; a.rel = 'noopener';
+  p.append(a); s.append(p); return s;
+}
+
+fetch('data.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(d => {
+    document.title = d.event.title;
+    document.getElementById('title').textContent = d.event.title;
+    document.getElementById('subtitle').textContent = d.event.subtitle;
+    document.getElementById('dates').textContent = d.event.dateText;
+    const h = document.getElementById('host'); h.textContent = 'Hosted by ';
+    const a = $('a', '', d.event.host); a.href = d.event.hostUrl; a.target = '_blank'; a.rel = 'noopener'; h.append(a);
+    const app = document.getElementById('app'); app.textContent = '';
+    const dr = drafts(d);
+    add(app, leaderboard(d), dr, tuneups(d, dr._ucount), scoring(d), rules(d), prizes(d));
+  })
+  .catch(e => {
+    const app = document.getElementById('app'); app.textContent = '';
+    app.append($('div', 'err', 'Could not load data.json (' + e.message + '). Check that it sits next to index.html, is valid JSON, and the page is served over http(s), not opened from a file.'));
+  });
+</script>
+</body>
+</html>
