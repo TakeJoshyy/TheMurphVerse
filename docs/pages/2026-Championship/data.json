@@ -7,7 +7,9 @@
     "pledgeUrl": "https://discord.gg/cqjd4ksZ",
     "start": "2026-12-03T23:59:00-05:00",
     "end": "2026-12-20T23:59:00-05:00",
-    "dateText": "December 3rd 11:59 PM ET to December 20th 11:59 PM ET"
+    "dateText": "December 3rd 11:59 PM ET to December 20th 11:59 PM ET",
+    "formUrl": "",
+    "scoresUrl": "https://script.google.com/macros/s/AKfycbz3jIvlSp2RSdjoFMNyV0wONeG-liiLe6l4EHax-cYOKy9GWZYKCsEnwcuXTm4gtG0/exec"
   },
 
   "_howToUpdate": "Each player's scores are lists of numbers, one per completed seed, in the order played. Seed number = position in the list. Best score per type counts for Roguemon, top 3 scores count for Murphmon. 'wins' is only used as the first tiebreaker. Set type / tune-up names to null until drafted.",
