@@ -126,7 +126,7 @@ function leaderboard(d) {
 
 function drafts(d) {
   const s = section('drafts', 'Drafts');
-  s.append($('p', 'sub', 'Linear draft in regular season order. Names appear here as picks are added to data.json.'));
+  s.append($('p', 'sub', 'Linear draft in regular season order. Draft was done LIVE!'));
   const tcount = {}, ucount = {};
   d.players.forEach(p => { p.roguemon.forEach(r => r.type && (tcount[r.type] = (tcount[r.type] || 0) + 1)); p.murphmon.tuneups.forEach(u => u && (ucount[u] = (ucount[u] || 0) + 1)); });
 
